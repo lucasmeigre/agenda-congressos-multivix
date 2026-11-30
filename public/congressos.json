@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-30T10:18:00-03:00",
+  "atualizadoEm": "2026-11-30T18:36:00-03:00",
   "origemDados": "Carga inicial feita a partir de busca na web em 30/11/2026 (só cirurgia). A busca automática amplia para todas as áreas.",
   "congressos": [
     {
@@ -62,6 +62,36 @@
       "area": "Cirúrgicas"
     },
     {
+      "verificado": false,
+      "inscricaoAcademico": null,
+      "atualizadoEm": "2026-11-30",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": null
+      },
+      "id": "euro-brazil-2027",
+      "nome": "3ª Conferência Euro-Brazil de Medicina Intensiva (ESICM/AMIB)",
+      "sigla": "Euro-Brazil 2027",
+      "area": "Urgência e Terapia Intensiva",
+      "tema": "Medicina Intensiva",
+      "sociedade": "AMIB e European Society of Intensive Care Medicine",
+      "inicio": "2027-04-08",
+      "fim": "2027-04-09",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "regiao": "Sudeste",
+      "local": null,
+      "lat": -23.55,
+      "lng": -46.63,
+      "aeroporto": "SAO",
+      "site": "https://www.esicm.org/events/euro-brazil2027/",
+      "fonte": "https://www.esicm.org/events/euro-brazil2027/"
+    },
+    {
       "id": "cbcd-2027",
       "nome": "37º Congresso Brasileiro de Cirurgia Dermatológica",
       "sigla": "CBCD 2027",
@@ -119,6 +149,36 @@
       "verificado": false,
       "area": "Cirúrgicas",
       "atualizadoEm": "2026-11-30"
+    },
+    {
+      "verificado": false,
+      "inscricaoAcademico": null,
+      "atualizadoEm": "2026-11-30",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": null
+      },
+      "id": "cbgg-2027",
+      "nome": "XXV Congresso Brasileiro de Geriatria e Gerontologia",
+      "sigla": "CBGG 2027",
+      "area": "Clínicas",
+      "tema": "Geriatria",
+      "sociedade": "Sociedade Brasileira de Geriatria e Gerontologia",
+      "inicio": "2027-04-21",
+      "fim": "2027-04-23",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "regiao": "Nordeste",
+      "local": "Centro de Convenções de Salvador",
+      "lat": -12.977,
+      "lng": -38.432,
+      "aeroporto": "SSA",
+      "site": "https://cbgg.com.br/cbgg2027",
+      "fonte": "https://cbgg.com.br/cbgg2027"
     },
     {
       "id": "alergoped-dermaped-2027",
@@ -238,6 +298,36 @@
       "area": "Outras Especialidades"
     },
     {
+      "verificado": false,
+      "inscricaoAcademico": null,
+      "atualizadoEm": "2026-11-30",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "Evento regional grande do Sudeste. O Congresso Brasileiro de Neurologia de 2027 ainda não tem data."
+      },
+      "id": "cpn-2027",
+      "nome": "XVI Congresso Paulista de Neurologia",
+      "sigla": "CPN 2027",
+      "area": "Clínicas",
+      "tema": "Neurologia",
+      "sociedade": null,
+      "inicio": "2027-06-02",
+      "fim": "2027-06-05",
+      "cidade": "Santos",
+      "uf": "SP",
+      "regiao": "Sudeste",
+      "local": "Santos Convention Center",
+      "lat": -23.96,
+      "lng": -46.33,
+      "aeroporto": "SAO",
+      "site": "https://congressopaulistadeneurologia.com/",
+      "fonte": "https://congressopaulistadeneurologia.com/"
+    },
+    {
       "id": "sobracil-sp-2027",
       "nome": "Congresso Paulista de Videocirurgia, Robótica e Digital",
       "sigla": "SOBRACIL-SP 2027",
@@ -355,6 +445,36 @@
       "area": "Cirúrgicas"
     },
     {
+      "verificado": false,
+      "inscricaoAcademico": null,
+      "atualizadoEm": "2026-11-30",
+      "statusData": "a_confirmar",
+      "fonteTipo": "oficial",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "Datas divergentes: o portal da SBEM diz 3 a 6/09/2027; o site do evento diz 8 a 11/10/2027 (Ulysses Centro de Convenções)."
+      },
+      "id": "cbaem-2027",
+      "nome": "Congresso Brasileiro de Atualização em Endocrinologia e Metabologia",
+      "sigla": "CBAEM 2027",
+      "area": "Clínicas",
+      "tema": "Endocrinologia",
+      "sociedade": "Sociedade Brasileira de Endocrinologia e Metabologia",
+      "inicio": "2027-09-03",
+      "fim": "2027-09-06",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "regiao": "Centro-Oeste",
+      "local": null,
+      "lat": -15.79,
+      "lng": -47.88,
+      "aeroporto": "BSB",
+      "site": "https://cbaemsbem.com.br/",
+      "fonte": "https://www.endocrino.org.br/eventos/"
+    },
+    {
       "id": "cbccp-2027",
       "nome": "XXXI Congresso Brasileiro de Cirurgia de Cabeça e Pescoço",
       "sigla": "CBCCP 2027",
@@ -412,6 +532,36 @@
       "verificado": false,
       "area": "Cirúrgicas",
       "atualizadoEm": "2026-11-30"
+    },
+    {
+      "verificado": false,
+      "inscricaoAcademico": null,
+      "atualizadoEm": "2026-11-30",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": null
+      },
+      "id": "hemo-2027",
+      "nome": "Congresso Brasileiro de Hematologia, Hemoterapia e Terapia Celular",
+      "sigla": "HEMO 2027",
+      "area": "Clínicas",
+      "tema": "Hematologia",
+      "sociedade": "Associação Brasileira de Hematologia, Hemoterapia e Terapia Celular (ABHH)",
+      "inicio": "2027-10-27",
+      "fim": "2027-10-30",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "regiao": "Sudeste",
+      "local": "Transamerica Expo Center",
+      "lat": -23.633,
+      "lng": -46.716,
+      "aeroporto": "SAO",
+      "site": "https://www.abhhoficial.com.br/eventos/congresso-brasileiro-de-hematologia-hemoterapia-e-terapia-celular---hemo-2027",
+      "fonte": "https://www.abhhoficial.com.br/eventos/congresso-brasileiro-de-hematologia-hemoterapia-e-terapia-celular---hemo-2027"
     },
     {
       "id": "cbu-2027",
@@ -514,7 +664,28 @@
       "tema": "Trauma e Cirurgia de Emergência",
       "nota": "Edição de 2027 confirmada pela sociedade (40 anos), mas sem cidade oficial. Há indicação não confirmada de Salvador, de 4 a 7/08/2027.",
       "site": "https://panamtrauma.org"
+    },
+    {
+      "nome": "XXV Congresso Brasileiro de Infectologia (Infecto 2027)",
+      "area": "Clínicas",
+      "tema": "Infectologia",
+      "nota": "A SBI confirma Belo Horizonte em 2027. Datas ainda não divulgadas.",
+      "site": "https://infectologia.org.br/sobre-a-sbi/congressos-brasileiros-de-infectologia/"
+    },
+    {
+      "nome": "Jornada Paulista de Radiologia (JPR 2027)",
+      "area": "Diagnóstico",
+      "tema": "Radiologia e Diagnóstico por Imagem",
+      "nota": "Edição de 2027 em São Paulo, sem datas. O prazo de trabalhos costuma ser no fim de janeiro ou começo de fevereiro.",
+      "site": "https://jpr.org.br"
+    },
+    {
+      "nome": "19º Congresso Brasileiro de Clínica Médica (CBCM 2027)",
+      "area": "Clínicas",
+      "tema": "Clínica Médica",
+      "nota": "Agregador indica estado de São Paulo em 2027; cidade e data ainda não divulgadas pela SBCM.",
+      "site": "https://www.sbcm.org.br"
     }
   ],
-  "ultimoRodizio": "A"
+  "ultimoRodizio": "B"
 }
