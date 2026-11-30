@@ -1,0 +1,28 @@
+{
+  "descricao": "Áreas que o agente busca. 'rodizio' diz em qual execução cada grande área é aprofundada: A = busca da manhã, B = busca da noite. Congressos acadêmicos entram nas duas.",
+  "areas": [
+    { "area": "Cirúrgicas", "rodizio": "A", "especialidades": [
+      "Cirurgia Geral", "Cirurgia do Aparelho Digestivo", "Cirurgia Bariátrica", "Cirurgia Plástica",
+      "Cirurgia Pediátrica", "Cirurgia Vascular", "Cirurgia Cardiovascular", "Cirurgia Torácica",
+      "Cabeça e Pescoço", "Coloproctologia", "Cirurgia Oncológica", "Videocirurgia e Robótica",
+      "Trauma e Cirurgia de Emergência", "Neurocirurgia", "Urologia", "Ortopedia e Traumatologia",
+      "Cirurgia Dermatológica" ] },
+    { "area": "Saúde da Mulher e da Criança", "rodizio": "A", "especialidades": [
+      "Pediatria e Neonatologia", "Ginecologia e Obstetrícia", "Mastologia" ] },
+    { "area": "Saúde Mental", "rodizio": "A", "especialidades": [ "Psiquiatria" ] },
+    { "area": "Outras Especialidades", "rodizio": "A", "especialidades": [
+      "Oftalmologia", "Otorrinolaringologia", "Medicina Esportiva", "Medicina do Trabalho", "Medicina Legal" ] },
+    { "area": "Clínicas", "rodizio": "B", "especialidades": [
+      "Clínica Médica", "Cardiologia", "Endocrinologia", "Gastroenterologia e Hepatologia", "Pneumologia",
+      "Nefrologia", "Infectologia", "Neurologia", "Dermatologia", "Oncologia Clínica", "Reumatologia",
+      "Hematologia", "Geriatria", "Nutrologia", "Genética Médica" ] },
+    { "area": "Urgência e Terapia Intensiva", "rodizio": "B", "especialidades": [
+      "Medicina de Emergência", "Medicina Intensiva", "Anestesiologia" ] },
+    { "area": "Atenção Primária e Saúde Pública", "rodizio": "B", "especialidades": [
+      "Medicina de Família e Comunidade", "Saúde Coletiva e Epidemiologia" ] },
+    { "area": "Diagnóstico", "rodizio": "B", "especialidades": [
+      "Radiologia e Diagnóstico por Imagem", "Patologia e Medicina Laboratorial" ] },
+    { "area": "Congressos Acadêmicos", "rodizio": "AB", "especialidades": [
+      "Congressos Acadêmicos e de Ligas" ] }
+  ]
+}

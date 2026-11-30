@@ -1,0 +1,426 @@
+<title>Agenda de Congressos Multivix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: barra de filtros no topo; mapa fixo à esquerda e agenda por mês à direita (empilha no celular). */
+:root {
+  --bg: #f3f6f5; --surface: #ffffff; --surface-2: #e8eeec; --line: #d3dcd9;
+  --fg: #14211e; --muted: #5a6b67; --accent: #0b6e5f; --accent-soft: #d5ebe6; --accent-fg: #ffffff;
+  --ok: #1f7a3a; --ok-soft: #dcf1e2; --warn: #9a5b00; --warn-soft: #fbecd2; --off: #6b7774; --off-soft: #e7ebea;
+  --land: #e3ebe8; --land-line: #b9c8c3;
+  --r-ne: #c2571a; --r-se: #0b6e5f; --r-s: #3a5bbf; --r-co: #9b7a00; --r-n: #7b3fa6;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1614; --surface: #17211e; --surface-2: #1f2b28; --line: #2c3b37;
+  --fg: #e6eeeb; --muted: #97a8a3; --accent: #4cc2a8; --accent-soft: #173a33; --accent-fg: #06201a;
+  --ok: #6fd18c; --ok-soft: #173826; --warn: #f0b456; --warn-soft: #3a2c12; --off: #8e9b97; --off-soft: #222c29;
+  --land: #1b2724; --land-line: #34463f;
+  --r-ne: #f08a4b; --r-se: #4cc2a8; --r-s: #8aa4f5; --r-co: #e0c14a; --r-n: #c99cf0;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1614; --surface: #17211e; --surface-2: #1f2b28; --line: #2c3b37;
+  --fg: #e6eeeb; --muted: #97a8a3; --accent: #4cc2a8; --accent-soft: #173a33; --accent-fg: #06201a;
+  --ok: #6fd18c; --ok-soft: #173826; --warn: #f0b456; --warn-soft: #3a2c12; --off: #8e9b97; --off-soft: #222c29;
+  --land: #1b2724; --land-line: #34463f;
+  --r-ne: #f08a4b; --r-se: #4cc2a8; --r-s: #8aa4f5; --r-co: #e0c14a; --r-n: #c99cf0;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; }
+
+header.top { padding-block: 28px 18px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 800 clamp(28px, 4.4vw, 42px)/1.05 var(--f-display); letter-spacing: -.02em; margin: 8px 0 6px; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 60ch; margin: 0; }
+.stamp { font: 400 12px/1.4 var(--f-mono); color: var(--muted); text-align: right; }
+@media (max-width: 700px) { .stamp { text-align: left; } }
+.stamp strong { color: var(--fg); font-weight: 500; }
+
+.filters { z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+@media (min-width: 861px) { .filters { position: sticky; top: env(safe-area-inset-top, 0px); } }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .field > span { font: 500 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+select { font: 500 14px var(--f-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; max-width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 13px var(--f-body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 5px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.toggle { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; padding-bottom: 6px; }
+
+.summary { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 16px 4px; color: var(--muted); font-size: 14px; }
+.summary b { color: var(--fg); font: 600 15px var(--f-mono); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; padding-top: 12px; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.mapbox { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 92px); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+@media (max-width: 860px) { .mapbox { position: static; } }
+.mapbox svg { width: 100%; height: auto; display: block; }
+.mapbox .land { fill: var(--land); stroke: var(--land-line); stroke-width: 1.2; }
+.mapbox .route { stroke: var(--fg); stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; opacity: .55; }
+.mapbox .pin { stroke: var(--surface); stroke-width: 2; cursor: pointer; transition: r .15s; }
+.mapbox .pin.hot { stroke: var(--fg); }
+.mapbox .origin { fill: var(--fg); }
+.mapbox text { font: 600 12px var(--f-body); fill: var(--fg); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); padding: 8px 4px 0; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+.month { font: 700 13px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; display: flex; align-items: center; gap: 10px; }
+.month::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.month:first-child { margin-top: 0; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+
+article.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 72px minmax(0, 1fr); overflow: hidden; }
+article.card.hot { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.datecol { border-right: 1px solid var(--line); padding: 14px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.datecol .d { font: 800 26px/1 var(--f-display); }
+.datecol .m { font: 500 11px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.datecol .span { font: 400 11px/1.2 var(--f-mono); color: var(--muted); margin-top: 6px; }
+.datecol .bar { width: 4px; flex: 1; min-height: 16px; border-radius: 2px; margin-top: 10px; }
+.body { padding: 14px 16px 14px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.head { display: flex; gap: 10px; justify-content: space-between; align-items: start; }
+.head h3 { font: 700 17px/1.25 var(--f-display); margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+.star { background: none; border: 1px solid var(--line); border-radius: 6px; width: 34px; height: 34px; flex: none; cursor: pointer; color: var(--muted); font-size: 16px; }
+.star[aria-pressed="true"] { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 500 12px/1 var(--f-body); padding: 5px 8px; border-radius: 5px; background: var(--surface-2); color: var(--fg); }
+.tag.theme { background: var(--accent-soft); color: var(--accent); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.off { background: var(--off-soft); color: var(--off); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.metric { background: var(--surface-2); border-radius: 7px; padding: 8px 10px; min-width: 0; }
+.metric .k { font: 500 10.5px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.metric .v { font: 500 14px/1.3 var(--f-mono); font-variant-numeric: tabular-nums; margin-top: 5px; }
+.metric.best { outline: 1.5px solid var(--accent); }
+.metric .note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.total { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 13.5px; color: var(--muted); }
+.total b { font: 600 16px var(--f-mono); color: var(--fg); font-variant-numeric: tabular-nums; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; }
+.links a { font: 500 13px var(--f-body); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; color: var(--fg); background: var(--surface); }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+.links a.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.src { font-size: 12px; color: var(--muted); }
+.empty { padding: 28px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; }
+
+section.radar, section.method { margin-top: 40px; }
+h2 { font: 700 22px/1.2 var(--f-display); margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; max-width: 70ch; }
+.radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.radar-item { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface); min-width: 0; }
+.radar-item h4 { margin: 0 0 4px; font: 600 14.5px/1.3 var(--f-body); }
+.radar-item p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.method ul { margin: 0; padding-left: 18px; color: var(--muted); max-width: 80ch; }
+.method li { margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Medicina Multivix · Congressos médicos</div>
+      <h1>Agenda de Congressos</h1>
+      <p class="lede">Os congressos médicos do Brasil neste ano e no próximo, com distância a partir da sua cidade, situação do edital de submissão e uma estimativa de custo de viagem e hospedagem.</p>
+    </div>
+    <div class="stamp" id="stamp"></div>
+  </header>
+
+  <div class="filters" role="search">
+    <div class="field">
+      <label for="origem">Saindo de</label>
+      <select id="origem"></select>
+    </div>
+    <div class="field">
+      <label for="area">Área</label>
+      <select id="area"><option value="">Todas</option></select>
+    </div>
+    <div class="field">
+      <label for="tema">Especialidade</label>
+      <select id="tema"><option value="">Todas</option></select>
+    </div>
+    <div class="field">
+      <label for="periodo">Período</label>
+      <select id="periodo"></select>
+    </div>
+    <div class="field">
+      <label for="ordem">Ordenar por</label>
+      <select id="ordem"><option value="data">Data</option><option value="dist">Distância</option><option value="custo">Custo estimado</option></select>
+    </div>
+    <div class="field" style="flex:1 1 320px">
+      <span>Região</span>
+      <div class="chips" id="regioes"></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="soFav"> Só favoritos</label>
+  </div>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="layout">
+    <div class="mapbox">
+      <svg id="mapa" viewBox="0 0 600 595" role="img" aria-label="Mapa do Brasil com os congressos e a sua cidade de origem"></svg>
+      <div class="legend" id="legenda"></div>
+    </div>
+    <div id="agenda"></div>
+  </div>
+
+  <section class="radar">
+    <h2>No radar</h2>
+    <p class="sub">Congressos importantes que ainda não divulgaram data ou cidade. A busca automática confere duas vezes por dia e move cada um para a agenda quando sair a data.</p>
+    <div class="radar-grid" id="radar"></div>
+  </section>
+
+  <section class="method">
+    <h2>Como os valores são calculados</h2>
+    <ul>
+      <li><b>Distância:</b> linha reta entre sua cidade e o local do evento. A distância de estrada é estimada como 25% maior.</li>
+      <li><b>Carro:</b> ida e volta, consumo de 11 km/L e gasolina a R$ 6,40. Sem pedágio. Dá para dividir entre até 4 pessoas.</li>
+      <li><b>Ônibus:</b> ida e volta, R$ 0,26 a R$ 0,38 por km de estrada. Só aparece até 1.600 km.</li>
+      <li><b>Avião:</b> ida e volta saindo de Vitória (VIX), faixa típica de tarifa econômica comprada com 2 a 3 meses de antecedência. Confira o preço real no botão de passagens.</li>
+      <li><b>Hospedagem:</b> chegada na véspera e saída no último dia, faixa de diária de hotel econômico a intermediário na cidade.</li>
+      <li><b>Edital:</b> a maioria dos congressos abre submissões de 3 a 6 meses antes do evento. Sempre leia o edital oficial antes de submeter.</li>
+      <li>Os dados vêm de busca automática na web. Itens marcados como <i>agregador</i> ou <i>data a confirmar</i> ainda não foram conferidos no site oficial.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(() => {
+  const REGIOES = { "Norte": "--r-n", "Nordeste": "--r-ne", "Centro-Oeste": "--r-co", "Sudeste": "--r-se", "Sul": "--r-s" };
+  const ORIGENS = [
+    { nome: "Vitória (ES)", lat: -20.32, lng: -40.34, ate: 0 },
+    { nome: "Vila Velha (ES)", lat: -20.33, lng: -40.29, ate: 12 },
+    { nome: "Serra (ES)", lat: -20.13, lng: -40.31, ate: 20 },
+    { nome: "Cariacica (ES)", lat: -20.26, lng: -40.42, ate: 18 },
+    { nome: "Guarapari (ES)", lat: -20.67, lng: -40.50, ate: 55 },
+    { nome: "Cachoeiro de Itapemirim (ES)", lat: -20.85, lng: -41.11, ate: 140 },
+    { nome: "Colatina (ES)", lat: -19.54, lng: -40.63, ate: 135 },
+    { nome: "Linhares (ES)", lat: -19.39, lng: -40.07, ate: 135 },
+    { nome: "São Mateus (ES)", lat: -18.72, lng: -39.86, ate: 215 },
+    { nome: "Nova Venécia (ES)", lat: -18.71, lng: -40.40, ate: 260 },
+  ];
+  const VIX = { lat: -20.258, lng: -40.286 };
+  const AEROPORTOS = { THE: [-5.06, -42.82], SLZ: [-2.59, -44.24], JPA: [-7.15, -34.95], PMW: [-10.29, -48.36], PVH: [-8.71, -63.90], RBR: [-9.87, -67.89], BVB: [2.85, -60.69], MCP: [0.05, -51.07], LDB: [-23.33, -51.14], MGF: [-23.48, -51.92], JOI: [-26.22, -48.80], NVT: [-26.88, -48.65], CXJ: [-29.20, -51.19], UDI: [-18.88, -48.23], MOC: [-16.71, -43.82], RAO: [-21.14, -47.78], IOS: [-14.82, -39.03], BPS: [-16.44, -39.08], VDC: [-14.86, -40.86], JJD: [-2.91, -40.36], CAC: [-25.00, -53.50], CPV: [-7.27, -35.90], IMP: [-5.53, -47.46], STM: [-2.42, -54.79], SSA: [-12.91, -38.33], SAO: [-23.43, -46.47], BSB: [-15.87, -47.92], IGU: [-25.60, -54.49], CWB: [-25.53, -49.18], SJP: [-20.82, -49.41], RIO: [-22.81, -43.25], CNF: [-19.63, -43.97], REC: [-8.13, -34.92], FOR: [-3.78, -38.53], POA: [-29.99, -51.17], FLN: [-27.67, -48.55], GYN: [-16.63, -49.22], BEL: [-1.38, -48.48], MAO: [-3.04, -60.05], NAT: [-5.77, -35.37], MCZ: [-9.51, -35.79], AJU: [-10.98, -37.07], CGR: [-20.47, -54.67], CGB: [-15.65, -56.12], VCP: [-23.01, -47.13], SDU: [-22.91, -43.16] };
+  const DIARIAS = { "Vitória": [200, 420], "Vila Velha": [190, 400], "Campinas": [210, 430], "Goiânia": [190, 400], "Natal": [200, 430], "Maceió": [210, 450], "Gramado": [280, 650], "Belém": [200, 420], "Manaus": [220, 460], "São Paulo": [260, 560], "Rio de Janeiro": [280, 600], "Salvador": [220, 480], "Brasília": [240, 500], "Curitiba": [200, 420], "Foz do Iguaçu": [180, 420], "São José do Rio Preto": [170, 340], "Belo Horizonte": [210, 440], "Florianópolis": [240, 520], "Recife": [220, 460], "Fortaleza": [210, 450], "Porto Alegre": [210, 430] };
+  const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const MESES_LONGOS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+  const K = 15, LON0 = -74, LAT0 = 5.5;
+  const proj = (lat, lng) => [(lng - LON0) * K, (LAT0 - lat) * K];
+  const fmt = (v) => "R$ " + (Math.round(v / 10) * 10).toLocaleString("pt-BR");
+  const faixa = (a, b) => `${fmt(a)}–${(Math.round(b / 10) * 10).toLocaleString("pt-BR")}`;
+  const km = (v) => Math.round(v).toLocaleString("pt-BR") + " km";
+  const dia = (s) => new Date(s + "T12:00:00");
+  const hojeISO = new Date().toISOString().slice(0, 10);
+  const hav = (a, b) => { const R = 6371, r = Math.PI / 180; const dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
+    const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  const cor = (regiao) => `var(${REGIOES[regiao] || "--muted"})`;
+  const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const addDias = (iso, n) => { const d = dia(iso); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+
+  let DATA = null, PATH = "";
+  const st = { origem: store.get("origem", 0), area: store.get("area", ""), tema: "", periodo: "proximos", ordem: "data", regioes: new Set(), soFav: false, fav: new Set(store.get("fav", [])), hot: null };
+
+  function custos(c, o) {
+    const reta = hav(o, c), estrada = reta * 1.25;
+    const noites = Math.max(1, Math.round((dia(c.fim) - dia(c.inicio)) / 864e5) + 1);
+    const [dMin, dMax] = DIARIAS[c.cidade] || [190, 420];
+    const hotel = [dMin * noites, dMax * noites];
+    const carro = (estrada * 2 / 11) * 6.4;
+    const onibus = estrada <= 1600 ? [estrada * 2 * 0.26, estrada * 2 * 0.38] : null;
+    const ap = AEROPORTOS[c.aeroporto]; const destAp = ap ? { lat: ap[0], lng: ap[1] } : c;
+    const voo = hav(VIX, destAp);
+    const aviao = voo > 350 ? [300 + 0.5 * voo, (300 + 0.5 * voo) * 1.9] : null;
+    const opcoes = [{ id: "carro", min: carro / 4, max: carro }, onibus && { id: "onibus", min: onibus[0], max: onibus[1] }, aviao && { id: "aviao", min: aviao[0], max: aviao[1] }].filter(Boolean);
+    let melhor = estrada < 550 ? (onibus ? "onibus" : "carro") : (aviao ? "aviao" : "onibus");
+    const mt = opcoes.find((x) => x.id === melhor) || opcoes[0];
+    const insc = c.inscricaoAcademico || 0;
+    return { reta, estrada, noites, hotel, carro, onibus, aviao, melhor, total: [mt.min + hotel[0] + insc, mt.max + hotel[1] + insc] };
+  }
+
+  function edital(c) {
+    const s = c.submissao || {};
+    if (s.status === "aberto") {
+      const faltam = s.prazo ? Math.ceil((dia(s.prazo) - dia(hojeISO)) / 864e5) : null;
+      return { cls: faltam !== null && faltam <= 14 ? "warn" : "ok", txt: s.prazo ? `Submissões abertas até ${dia(s.prazo).toLocaleDateString("pt-BR")}${faltam !== null ? ` · faltam ${faltam} dias` : ""}` : "Submissões abertas" };
+    }
+    if (s.status === "encerrado") return { cls: "off", txt: "Submissões encerradas" };
+    const abre = dia(c.inicio); abre.setMonth(abre.getMonth() - 5);
+    return { cls: "off", txt: `Edital ainda não publicado · fique de olho a partir de ${MESES[abre.getMonth()]}/${abre.getFullYear()}` };
+  }
+
+  function links(c, o) {
+    const ida = addDias(c.inicio, -1), volta = c.fim;
+    const ap = c.aeroporto || "";
+    const destino = c.local ? `${c.local}, ${c.cidade} - ${c.uf}` : `${c.cidade} - ${c.uf}`;
+    const out = [];
+    if (c.site) out.push(`<a class="primary" href="${esc(c.site)}" target="_blank" rel="noopener">Site do congresso</a>`);
+    if (c.submissao?.link) out.push(`<a href="${esc(c.submissao.link)}" target="_blank" rel="noopener">Edital de submissão</a>`);
+    if (ap) out.push(`<a href="https://www.google.com/travel/flights?hl=pt-BR&q=${encodeURIComponent(`Flights from VIX to ${ap} on ${ida} through ${volta}`)}" target="_blank" rel="noopener">Passagens VIX → ${esc(ap)}</a>`);
+    out.push(`<a href="https://www.booking.com/searchresults.pt-br.html?ss=${encodeURIComponent(c.cidade)}&checkin=${ida}&checkout=${volta}&group_adults=1&no_rooms=1" target="_blank" rel="noopener">Hotéis</a>`);
+    out.push(`<a href="https://www.airbnb.com.br/s/${encodeURIComponent(c.cidade + "--" + c.uf)}/homes?checkin=${ida}&checkout=${volta}&adults=1" target="_blank" rel="noopener">Airbnb</a>`);
+    out.push(`<a href="https://www.clickbus.com.br/onibus/${slug(o.nome.replace(/\s*\(ES\)/, ""))}-es/${slug(c.cidade)}-${c.uf.toLowerCase()}?departureDate=${ida}" target="_blank" rel="noopener">Ônibus</a>`);
+    out.push(`<a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o.nome.replace(" (ES)", ", ES"))}&destination=${encodeURIComponent(destino)}&travelmode=driving" target="_blank" rel="noopener">Rota</a>`);
+    return out.join("");
+  }
+
+  function filtrar() {
+    const o = ORIGENS[st.origem];
+    const ano = new Date().getFullYear();
+    let xs = DATA.congressos.filter((c) => c.fim >= hojeISO);
+    if (st.periodo === "proximos") xs = xs.filter((c) => c.inicio.slice(0, 4) <= String(ano + 1));
+    else xs = xs.filter((c) => c.inicio.startsWith(st.periodo));
+    if (st.area) xs = xs.filter((c) => c.area === st.area);
+    if (st.tema) xs = xs.filter((c) => c.tema === st.tema);
+    if (st.regioes.size) xs = xs.filter((c) => st.regioes.has(c.regiao));
+    if (st.soFav) xs = xs.filter((c) => st.fav.has(c.id));
+    xs = xs.map((c) => ({ c, k: custos(c, o) }));
+    if (st.ordem === "dist") xs.sort((a, b) => a.k.reta - b.k.reta);
+    else if (st.ordem === "custo") xs.sort((a, b) => a.k.total[0] - b.k.total[0]);
+    else xs.sort((a, b) => a.c.inicio.localeCompare(b.c.inicio));
+    return xs;
+  }
+
+  function card({ c, k }, o) {
+    const ini = dia(c.inicio), fim = dia(c.fim);
+    const ed = edital(c);
+    const faltam = Math.ceil((ini - dia(hojeISO)) / 864e5);
+    const fav = st.fav.has(c.id);
+    const span = c.inicio === c.fim ? "1 dia" : `até ${fim.getDate()} ${MESES[fim.getMonth()]}`;
+    const tags = [`<span class="tag theme">${esc(c.tema)}</span>`, `<span class="tag ${ed.cls}">${esc(ed.txt)}</span>`];
+    if (c.statusData === "a_confirmar") tags.push(`<span class="tag warn">Data a confirmar</span>`);
+    if (c.verificado) tags.push(`<span class="tag ok">Conferido pela coordenação</span>`);
+    else if (c.fonteTipo === "agregador") tags.push(`<span class="tag warn">Fonte: agregador</span>`);
+    const m = (id, rotulo, valor, nota) => `<div class="metric${k.melhor === id ? " best" : ""}"><div class="k">${rotulo}</div><div class="v">${valor}</div>${nota ? `<div class="note">${nota}</div>` : ""}</div>`;
+    const ateVix = o.ate ? `+ ${o.ate} km até o aeroporto` : "saindo de VIX";
+    return `<article class="card${st.hot === c.id ? " hot" : ""}" data-id="${esc(c.id)}">
+      <div class="datecol"><div class="d">${ini.getDate()}</div><div class="m">${MESES[ini.getMonth()]} ${String(ini.getFullYear()).slice(2)}</div><div class="span">${span}</div><div class="bar" style="background:${cor(c.regiao)}"></div></div>
+      <div class="body">
+        <div class="head"><div><h3>${esc(c.nome)}</h3><div class="where">${esc(c.local ? c.local + " · " : "")}${esc(c.cidade)}/${esc(c.uf)} · ${esc(c.regiao)}${faltam > 0 ? ` · em ${faltam} dias` : " · acontecendo agora"}</div></div>
+          <button class="star" aria-pressed="${fav}" aria-label="${fav ? "Remover dos favoritos" : "Salvar nos favoritos"}" data-fav="${esc(c.id)}">★</button></div>
+        <div class="tags">${tags.join("")}</div>
+        <div class="metrics">
+          ${m("dist", "Distância", km(k.reta), `~${km(k.estrada)} de estrada`)}
+          ${m("carro", "Carro ida+volta", fmt(k.carro), `${fmt(k.carro / 4)} por pessoa (4)`)}
+          ${k.onibus ? m("onibus", "Ônibus ida+volta", faixa(...k.onibus), "") : ""}
+          ${k.aviao ? m("aviao", "Avião ida+volta", faixa(...k.aviao), ateVix) : ""}
+          ${m("hotel", `Hospedagem · ${k.noites} noite${k.noites > 1 ? "s" : ""}`, faixa(...k.hotel), "quarto individual")}
+          ${m("insc", "Inscrição acadêmico", c.inscricaoAcademico ? fmt(c.inscricaoAcademico) : "não divulgada", "")}
+        </div>
+        <div class="total">Total estimado (${{ carro: "carro", onibus: "ônibus", aviao: "avião" }[k.melhor]} + hotel${c.inscricaoAcademico ? " + inscrição" : ""}): <b>${faixa(...k.total)}</b></div>
+        <div class="links">${links(c, o)}</div>
+        <div class="src">Fonte: <a href="${esc(c.fonte)}" target="_blank" rel="noopener">${esc(new URL(c.fonte).hostname.replace("www.", ""))}</a>${c.submissao?.observacao ? " · " + esc(c.submissao.observacao) : ""}</div>
+      </div></article>`;
+  }
+
+  function desenharMapa(xs, o) {
+    const svg = document.getElementById("mapa");
+    const [ox, oy] = proj(o.lat, o.lng);
+    const pontos = new Map();
+    xs.forEach(({ c }) => { const key = c.lat.toFixed(1) + c.lng.toFixed(1); if (!pontos.has(key)) pontos.set(key, []); pontos.get(key).push(c); });
+    let h = `<path class="land" d="${PATH}"/>`;
+    const hot = st.hot && xs.find((x) => x.c.id === st.hot);
+    if (hot) { const [x, y] = proj(hot.c.lat, hot.c.lng); h += `<path class="route" d="M${ox},${oy} Q${(ox + x) / 2 + (y - oy) * .15},${(oy + y) / 2 - (x - ox) * .15} ${x},${y}"/>`; }
+    const cidades = new Set();
+    for (const grupo of pontos.values()) {
+      const c = grupo[0]; const [x, y] = proj(c.lat, c.lng);
+      const r = 6 + Math.min(grupo.length, 4) * 1.6;
+      const isHot = grupo.some((g) => g.id === st.hot);
+      h += `<circle class="pin${isHot ? " hot" : ""}" cx="${x}" cy="${y}" r="${isHot ? r + 3 : r}" fill="${cor(c.regiao)}" data-pin="${esc(grupo[0].id)}"><title>${esc(grupo.map((g) => g.sigla).join(", "))} · ${esc(c.cidade)}/${esc(c.uf)}</title></circle>`;
+      if (!cidades.has(c.cidade)) { cidades.add(c.cidade);
+        const rot = `${esc(c.cidade)}${grupo.length > 1 ? ` (${grupo.length})` : ""}`;
+        const abaixo = c.uf === "SP" && c.lng > -47.5;
+        const pos = abaixo ? `x="${x}" y="${y + r + 13}" text-anchor="middle"` : c.lng < -48 ? `x="${x - r - 4}" y="${y + 4}" text-anchor="end"` : `x="${x + r + 4}" y="${y + 4}"`;
+        h += `<text ${pos}>${rot}</text>`; }
+    }
+    h += `<rect class="origin" x="${ox - 6}" y="${oy - 6}" width="12" height="12" transform="rotate(45 ${ox} ${oy})"/><text x="${ox + 10}" y="${oy - 8}">Você</text>`;
+    svg.innerHTML = h;
+    document.getElementById("legenda").innerHTML = `<span><i style="background:var(--fg);border-radius:1px;transform:rotate(45deg)"></i>Sua origem</span>` +
+      Object.keys(REGIOES).map((r) => `<span><i style="background:${cor(r)}"></i>${r}</span>`).join("");
+  }
+
+  function render() {
+    const o = ORIGENS[st.origem];
+    const xs = filtrar();
+    const ag = document.getElementById("agenda");
+    if (!xs.length) ag.innerHTML = `<div class="empty">Nenhum congresso com esses filtros. Tente outra região, especialidade ou período.</div>`;
+    else {
+      let html = "", mesAtual = "";
+      xs.forEach((x) => {
+        if (st.ordem === "data") { const d = dia(x.c.inicio); const mm = `${MESES_LONGOS[d.getMonth()]} ${d.getFullYear()}`; if (mm !== mesAtual) { if (mesAtual) html += `</div>`; html += `<div class="month">${mm}</div><div class="list">`; mesAtual = mm; } }
+        html += card(x, o);
+      });
+      ag.innerHTML = st.ordem === "data" ? html + `</div>` : `<div class="list">${html}</div>`;
+    }
+    const abertos = xs.filter((x) => x.c.submissao?.status === "aberto").length;
+    const perto = xs.filter((x) => x.k.reta < 600).length;
+    const regs = new Set(xs.map((x) => x.c.regiao)).size;
+    document.getElementById("summary").innerHTML = `<span><b>${xs.length}</b> congressos</span><span><b>${regs}</b> regiões</span><span><b>${perto}</b> a menos de 600 km</span><span><b>${abertos}</b> com edital aberto</span><span><b>${st.fav.size}</b> favoritos</span>`;
+    desenharMapa(xs, o);
+  }
+
+  function montarFiltros() {
+    const so = document.getElementById("origem");
+    so.innerHTML = ORIGENS.map((o, i) => `<option value="${i}">${o.nome}</option>`).join("");
+    if (!ORIGENS[st.origem]) st.origem = 0;
+    so.value = st.origem;
+    so.onchange = () => { st.origem = +so.value; store.set("origem", st.origem); render(); };
+    const sarea = document.getElementById("area"), stema = document.getElementById("tema");
+    const areas = [...new Set(DATA.congressos.map((c) => c.area))].sort((a, b) => a.localeCompare(b, "pt"));
+    sarea.innerHTML += areas.map((a) => `<option>${esc(a)}</option>`).join("");
+    if (!areas.includes(st.area)) st.area = "";
+    sarea.value = st.area;
+    const preencherTemas = () => {
+      const temas = [...new Set(DATA.congressos.filter((c) => !st.area || c.area === st.area).map((c) => c.tema))].sort((a, b) => a.localeCompare(b, "pt"));
+      stema.innerHTML = `<option value="">Todas</option>` + temas.map((t) => `<option>${esc(t)}</option>`).join("");
+      if (!temas.includes(st.tema)) st.tema = "";
+      stema.value = st.tema;
+    };
+    preencherTemas();
+    sarea.onchange = () => { st.area = sarea.value; store.set("area", st.area); preencherTemas(); render(); };
+    stema.onchange = () => { st.tema = stema.value; render(); };
+    const ano = new Date().getFullYear();
+    const sp = document.getElementById("periodo");
+    sp.innerHTML = `<option value="proximos">${ano} e ${ano + 1}</option><option value="${ano}">Só ${ano}</option><option value="${ano + 1}">Só ${ano + 1}</option>`;
+    sp.onchange = () => { st.periodo = sp.value; render(); };
+    const sord = document.getElementById("ordem");
+    sord.onchange = () => { st.ordem = sord.value; render(); };
+    const chips = document.getElementById("regioes");
+    chips.innerHTML = Object.keys(REGIOES).map((r) => `<button class="chip" aria-pressed="false" data-reg="${r}"><span class="dot" style="background:${cor(r)}"></span>${r}</button>`).join("");
+    chips.onclick = (e) => { const b = e.target.closest("[data-reg]"); if (!b) return; const r = b.dataset.reg;
+      st.regioes.has(r) ? st.regioes.delete(r) : st.regioes.add(r); b.setAttribute("aria-pressed", st.regioes.has(r)); render(); };
+    document.getElementById("soFav").onchange = (e) => { st.soFav = e.target.checked; render(); };
+    document.getElementById("agenda").addEventListener("click", (e) => {
+      const f = e.target.closest("[data-fav]"); if (f) { const id = f.dataset.fav; st.fav.has(id) ? st.fav.delete(id) : st.fav.add(id); store.set("fav", [...st.fav]); render(); return; }
+      const card = e.target.closest("article.card"); if (card && !e.target.closest("a")) { st.hot = st.hot === card.dataset.id ? null : card.dataset.id; render(); }
+    });
+    document.getElementById("mapa").addEventListener("click", (e) => {
+      const p = e.target.closest("[data-pin]"); if (!p) return; st.hot = p.dataset.pin; render();
+      document.querySelector(`article[data-id="${CSS.escape(st.hot)}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  function radar() {
+    document.getElementById("radar").innerHTML = (DATA.radar || []).map((r) => `<div class="radar-item"><h4>${esc(r.nome)}</h4><span class="tag theme">${esc(r.tema)}</span> <span class="tag">${esc(r.area || "")}</span><p>${esc(r.nota)}</p>${r.site ? `<p><a href="${esc(r.site)}" target="_blank" rel="noopener">Site da sociedade</a></p>` : ""}</div>`).join("");
+  }
+
+  Promise.all([fetch("congressos.json").then((r) => r.json()), fetch("brasil-path.txt").then((r) => r.text())]).then(([d, p]) => {
+    DATA = d; PATH = p;
+    const t = new Date(d.atualizadoEm);
+    document.getElementById("stamp").innerHTML = `Última atualização<br><strong>${t.toLocaleDateString("pt-BR")} às ${t.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</strong><br>busca automática 2x por dia`;
+    montarFiltros(); radar(); render();
+  }).catch(() => { document.getElementById("agenda").innerHTML = `<div class="empty">Não foi possível carregar a lista de congressos. Recarregue a página.</div>`; });
+})();
+</script>

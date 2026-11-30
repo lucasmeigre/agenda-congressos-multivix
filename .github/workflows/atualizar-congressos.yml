@@ -1,0 +1,39 @@
+name: Atualizar congressos (API Anthropic)
+
+# Desligado por padrão: hoje a busca roda como tarefa agendada do Claude (ver AGENTE.md).
+# Para usar a API da Anthropic no lugar, crie o segredo ANTHROPIC_API_KEY e descomente o schedule.
+on:
+  # schedule:
+  #   - cron: "0 9,21 * * *"   # 06h e 18h no horário de Brasília
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-congressos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Rodar o agente
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node agent/buscar-congressos.mjs && node scripts/validar.mjs
+      - name: Salvar mudanças
+        run: |
+          if git diff --quiet public/congressos.json; then echo "Nada mudou."; exit 0; fi
+          git config user.name "agente-congressos"
+          git config user.email "agente-congressos@users.noreply.github.com"
+          git add public/congressos.json
+          git commit -m "Atualiza congressos ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push
