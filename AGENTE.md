@@ -59,7 +59,18 @@ Mesmo que nenhum congresso mude, atualize `atualizadoEm` e faça o commit: é as
 (`.github/workflows/vigia.yml`) sabem que a busca rodou.
 Se o push for recusado porque a `main` mudou, rode `git pull --rebase origin main`, valide de novo e repita o push.
 
-## 5. Resumo final
+## 5. Relatório
 
-Termine com um resumo curto em português: quantos congressos novos, quais editais abriram ou estão perto de fechar
-(menos de 15 dias) e qualquer dado que precise de conferência humana.
+Ao terminar, envie o relatório com a ferramenta `send_message` (servidor claude-code-remote) para a sessão de
+acompanhamento do responsável: `session_01RGUu1SmnwPAtwS9Uc351VM`. Escreva em português, curto, com:
+
+- se o push funcionou e o hash do commit (ou o erro, se falhou);
+- o rodízio (A ou B);
+- congressos novos: nome, especialidade, cidade/UF e datas;
+- congressos alterados e o que mudou em cada um (data, local, edital, inscrição);
+- itens que entraram ou saíram do radar;
+- editais abertos que fecham em menos de 15 dias;
+- dados que precisam de conferência humana.
+
+Se a busca falhar em qualquer etapa, envie a mensagem mesmo assim, dizendo onde falhou.
+Termine a execução com o mesmo resumo.
