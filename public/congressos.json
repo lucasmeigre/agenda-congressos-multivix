@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-30T10:45:00-03:00",
+  "atualizadoEm": "2026-11-30T10:18:00-03:00",
   "origemDados": "Carga inicial feita a partir de busca na web em 30/11/2026 (só cirurgia). A busca automática amplia para todas as áreas.",
   "congressos": [
     {
@@ -110,14 +110,45 @@
       "fonteTipo": "oficial",
       "statusData": "divulgada",
       "submissao": {
-        "status": "nao_divulgado",
-        "prazo": null,
-        "link": null,
-        "observacao": null
+        "status": "aberto",
+        "prazo": "2026-11-30",
+        "link": "https://congressoabnc2027.com.br/submissao/",
+        "observacao": "Submissão de 10/08 a 30/11/2026, só pelo site do congresso. Resultado em 20/01/2027. O apresentador precisa estar inscrito e pago até 28/02/2027. Máximo de 10 autores."
       },
       "inscricaoAcademico": null,
       "verificado": false,
-      "area": "Cirúrgicas"
+      "area": "Cirúrgicas",
+      "atualizadoEm": "2026-11-30"
+    },
+    {
+      "id": "alergoped-dermaped-2027",
+      "nome": "18º Congresso Brasileiro de Alergia e Imunologia Pediátrica e 6º Simpósio Internacional de Dermatologia Pediátrica",
+      "sigla": "Alergoped/Dermaped 2027",
+      "area": "Saúde da Mulher e da Criança",
+      "tema": "Pediatria e Neonatologia",
+      "sociedade": "Sociedade Brasileira de Pediatria",
+      "inicio": "2027-04-22",
+      "fim": "2027-04-24",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "regiao": "Sudeste",
+      "local": null,
+      "lat": -22.91,
+      "lng": -43.17,
+      "aeroporto": "RIO",
+      "site": "https://www.sbp.com.br/especiais/eventos/",
+      "fonte": "https://www.sbp.com.br/especiais/eventos/",
+      "fonteTipo": "oficial",
+      "statusData": "a_confirmar",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "Datas confirmadas pela SBP; a cidade (Rio de Janeiro) por enquanto só aparece em agregadores. O prazo de trabalhos ainda não foi encontrado em fonte oficial."
+      },
+      "inscricaoAcademico": null,
+      "verificado": false,
+      "atualizadoEm": "2026-11-30"
     },
     {
       "id": "torax-2027",
@@ -476,6 +507,13 @@
       "tema": "Oftalmologia",
       "nota": "Calendário do CBO indica São Paulo, agosto/setembro de 2027. Datas exatas ainda não divulgadas.",
       "site": "https://cbo.net.br"
+    },
+    {
+      "nome": "XXXIX Congresso Pan-Americano de Trauma (Panamerican Trauma Society)",
+      "area": "Cirúrgicas",
+      "tema": "Trauma e Cirurgia de Emergência",
+      "nota": "Edição de 2027 confirmada pela sociedade (40 anos), mas sem cidade oficial. Há indicação não confirmada de Salvador, de 4 a 7/08/2027.",
+      "site": "https://panamtrauma.org"
     }
   ],
   "ultimoRodizio": "A"
