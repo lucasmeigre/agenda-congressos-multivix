@@ -1,0 +1,46 @@
+name: Vigia da busca automática
+
+# Confere todo dia se a busca automática atualizou os dados nas últimas 36 horas.
+# Se não atualizou, abre uma issue (o GitHub avisa o dono do repositório por e-mail).
+# Quando a busca volta a funcionar, fecha a issue sozinho.
+on:
+  schedule:
+    - cron: "17 12 * * *"   # 09h17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir data da última busca
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DONO: ${{ github.repository_owner }}
+        run: |
+          ULTIMA=$(node -p "require('./public/congressos.json').atualizadoEm")
+          HORAS=$(node -p "Math.floor((Date.now() - new Date('$ULTIMA')) / 36e5)")
+          echo "Última atualização: $ULTIMA ($HORAS horas atrás)"
+          gh label create busca-parada --color B60205 --description "A busca automática parou" 2>/dev/null || true
+          ABERTA=$(gh issue list --label busca-parada --state open --json number --jq '.[0].number')
+          if [ "$HORAS" -ge 36 ]; then
+            if [ -z "$ABERTA" ]; then
+              gh issue create --label busca-parada \
+                --title "A busca automática de congressos parou ($HORAS horas sem atualizar)" \
+                --body "@$DONO a última atualização de public/congressos.json foi em $ULTIMA, há $HORAS horas.
+
+          O que conferir:
+          1. Se a tarefa agendada \"Busca de congressos Multivix\" está ativa na sua conta do Claude.
+          2. A última conversa da sessão \"Busca de congressos Multivix (agendada)\": o resumo final diz se o push falhou.
+          3. Se o limite de uso do seu plano do Claude acabou.
+
+          Esta issue fecha sozinha quando a busca voltar a atualizar os dados."
+            fi
+            exit 1
+          elif [ -n "$ABERTA" ]; then
+            gh issue close "$ABERTA" --comment "A busca voltou a funcionar (atualizada em $ULTIMA)."
+          fi

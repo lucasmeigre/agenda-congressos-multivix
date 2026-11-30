@@ -17,6 +17,7 @@ valida e faz push na main              (versionada no git)           mapa, filtr
   As duas conferem os editais de todos os congressos já listados.
 - Cada execução valida o arquivo (`node scripts/validar.mjs`) antes de enviar. Cada alteração vira um commit,
   então dá para ver no histórico o que mudou e desfazer.
+- **Vigia:** `.github/workflows/vigia.yml` confere todo dia às 9h17 se a busca rodou nas últimas 36 horas. Se não rodou, abre uma issue e o GitHub avisa o dono por e-mail. O painel também mostra um aviso de "sem atualização".
 - Se a coordenação marcar um congresso com `"verificado": true`, a busca só pode atualizar o edital e a inscrição dele.
 
 ### Alternativa: API da Anthropic

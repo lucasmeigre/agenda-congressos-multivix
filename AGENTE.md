@@ -55,7 +55,9 @@ git push origin main
 ```
 
 Se a validação falhar, corrija o arquivo e valide de novo. Nunca envie um arquivo inválido.
-Se nada mudou, não faça commit.
+Mesmo que nenhum congresso mude, atualize `atualizadoEm` e faça o commit: é assim que o painel e o vigia
+(`.github/workflows/vigia.yml`) sabem que a busca rodou.
+Se o push for recusado porque a `main` mudou, rode `git pull --rebase origin main`, valide de novo e repita o push.
 
 ## 5. Resumo final
 
