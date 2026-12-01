@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-30T18:36:00-03:00",
+  "atualizadoEm": "2026-12-01T06:35:00-03:00",
   "origemDados": "Carga inicial feita a partir de busca na web em 30/11/2026 (só cirurgia). A busca automática amplia para todas as áreas.",
   "congressos": [
     {
@@ -60,6 +60,36 @@
       "inscricaoAcademico": null,
       "verificado": false,
       "area": "Cirúrgicas"
+    },
+    {
+      "verificado": false,
+      "atualizadoEm": "2026-12-01",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "id": "rec-2027",
+      "nome": "29º Congresso Brasileiro de Cardiopatias Congênitas, Cardiologia Pediátrica, Intervenção e Cirurgia Cardíaca Pediátrica",
+      "sigla": "REC 2027",
+      "area": "Clínicas",
+      "tema": "Cardiologia",
+      "sociedade": null,
+      "inicio": "2027-04-07",
+      "fim": "2027-04-10",
+      "cidade": "Recife",
+      "uf": "PE",
+      "regiao": "Nordeste",
+      "local": "Recife Expo Center",
+      "lat": -8.05,
+      "lng": -34.88,
+      "aeroporto": "REC",
+      "site": "https://rec2027.com.br/",
+      "fonte": "https://rec2027.com.br/",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": "https://rec2027.com.br/",
+        "observacao": "O site tem seção de Temas Livres com normas de submissão, mas o prazo não foi encontrado."
+      },
+      "inscricaoAcademico": null
     },
     {
       "verificado": false,
@@ -140,15 +170,15 @@
       "fonteTipo": "oficial",
       "statusData": "divulgada",
       "submissao": {
-        "status": "aberto",
+        "status": "encerrado",
         "prazo": "2026-11-30",
         "link": "https://congressoabnc2027.com.br/submissao/",
-        "observacao": "Submissão de 10/08 a 30/11/2026, só pelo site do congresso. Resultado em 20/01/2027. O apresentador precisa estar inscrito e pago até 28/02/2027. Máximo de 10 autores."
+        "observacao": "Submissão encerrada em 30/11/2026 (sem prorrogação divulgada). Resultado em 20/01/2027. O apresentador precisa estar inscrito e pago até 28/02/2027."
       },
       "inscricaoAcademico": null,
       "verificado": false,
       "area": "Cirúrgicas",
-      "atualizadoEm": "2026-11-30"
+      "atualizadoEm": "2026-12-01"
     },
     {
       "verificado": false,
@@ -179,6 +209,36 @@
       "aeroporto": "SSA",
       "site": "https://cbgg.com.br/cbgg2027",
       "fonte": "https://cbgg.com.br/cbgg2027"
+    },
+    {
+      "verificado": false,
+      "atualizadoEm": "2026-12-01",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "id": "cbmfc-2027",
+      "nome": "19º Congresso Brasileiro de Medicina de Família e Comunidade",
+      "sigla": "19º CBMFC",
+      "area": "Atenção Primária e Saúde Pública",
+      "tema": "Medicina de Família e Comunidade",
+      "sociedade": "Sociedade Brasileira de Medicina de Família e Comunidade",
+      "inicio": "2027-04-21",
+      "fim": "2027-04-25",
+      "cidade": "Porto Alegre",
+      "uf": "RS",
+      "regiao": "Sul",
+      "local": "Centro de Eventos da PUCRS",
+      "lat": -30.059,
+      "lng": -51.174,
+      "aeroporto": "POA",
+      "site": "https://sbmfc.org.br/19cbmfc/",
+      "fonte": "https://sbmfc.org.br/noticias/cbmfc-19/",
+      "submissao": {
+        "status": "encerrado",
+        "prazo": "2026-11-03",
+        "link": "https://sbmfc.org.br/19cbmfc/trabalhos-cientificos/",
+        "observacao": "Resultado previsto para 02/12/2026. Um autor precisa pagar a inscrição até 15/12/2026, senão o trabalho é desclassificado. Pré-congresso em 21/04."
+      },
+      "inscricaoAcademico": 600
     },
     {
       "id": "alergoped-dermaped-2027",
@@ -447,14 +507,14 @@
     {
       "verificado": false,
       "inscricaoAcademico": null,
-      "atualizadoEm": "2026-11-30",
-      "statusData": "a_confirmar",
+      "atualizadoEm": "2026-12-01",
+      "statusData": "divulgada",
       "fonteTipo": "oficial",
       "submissao": {
         "status": "nao_divulgado",
         "prazo": null,
         "link": null,
-        "observacao": "Datas divergentes: o portal da SBEM diz 3 a 6/09/2027; o site do evento diz 8 a 11/10/2027 (Ulysses Centro de Convenções)."
+        "observacao": "A SBEM anunciou setembro de 2027 em Brasília (portal: 3 a 6/09). O site do evento ainda mostra 8 a 11/10/2027."
       },
       "id": "cbaem-2027",
       "nome": "Congresso Brasileiro de Atualização em Endocrinologia e Metabologia",
@@ -472,7 +532,7 @@
       "lng": -47.88,
       "aeroporto": "BSB",
       "site": "https://cbaemsbem.com.br/",
-      "fonte": "https://www.endocrino.org.br/eventos/"
+      "fonte": "https://www.endocrino.org.br/noticias/cbaem-2027-brasilia-recebera-congresso-nacional-em-setembro/"
     },
     {
       "id": "cbccp-2027",
@@ -612,7 +672,7 @@
     {
       "nome": "Congresso Brasileiro de Cirurgia Bariátrica e Metabólica (SBCBM)",
       "tema": "Cirurgia Bariátrica",
-      "nota": "Edição de 2026 foi em Belo Horizonte. 2027 ainda sem data.",
+      "nota": "O site da SBCBM anuncia o 27º Congresso em Recife, 2027 (save the date). Datas e local ainda não divulgados.",
       "site": "https://www.sbcbm.org.br",
       "area": "Cirúrgicas"
     },
@@ -687,5 +747,5 @@
       "site": "https://www.sbcm.org.br"
     }
   ],
-  "ultimoRodizio": "B"
+  "ultimoRodizio": "A"
 }
