@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-01T06:35:00-03:00",
+  "atualizadoEm": "2026-12-01T18:35:00-03:00",
   "origemDados": "Carga inicial feita a partir de busca na web em 30/11/2026 (só cirurgia). A busca automática amplia para todas as áreas.",
   "congressos": [
     {
@@ -476,6 +476,36 @@
       "atualizadoEm": "2026-11-30"
     },
     {
+      "verificado": false,
+      "atualizadoEm": "2026-12-01",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "inscricaoAcademico": null,
+      "area": "Clínicas",
+      "id": "sbpt-asma-dpoc-2027",
+      "nome": "XV Congresso Brasileiro de Asma e XII Congressos Brasileiros de DPOC e Tabagismo",
+      "sigla": "SBPT Asma/DPOC 2027",
+      "tema": "Pneumologia",
+      "sociedade": "Sociedade Brasileira de Pneumologia e Tisiologia",
+      "inicio": "2027-08-24",
+      "fim": "2027-08-26",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "regiao": "Centro-Oeste",
+      "local": null,
+      "lat": -16.686,
+      "lng": -49.264,
+      "aeroporto": "GYN",
+      "site": "https://sbpt.org.br/portal/eventos-sbpt/",
+      "fonte": "https://sbpt.org.br/portal/eventos-sbpt/",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "Junto com o XIII Congresso Centro-Oeste de Pneumologia. Inscrições e programação ainda não abertas."
+      }
+    },
+    {
       "id": "cbev-2027",
       "nome": "XII Congresso Brasileiro de Ecografia Vascular",
       "sigla": "CBEV 2027",
@@ -535,6 +565,36 @@
       "fonte": "https://www.endocrino.org.br/noticias/cbaem-2027-brasilia-recebera-congresso-nacional-em-setembro/"
     },
     {
+      "verificado": false,
+      "atualizadoEm": "2026-12-01",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "inscricaoAcademico": null,
+      "area": "Clínicas",
+      "id": "csbd-2027",
+      "nome": "80º Congresso Brasileiro de Dermatologia",
+      "sigla": "80º CSBD",
+      "tema": "Dermatologia",
+      "sociedade": "Sociedade Brasileira de Dermatologia",
+      "inicio": "2027-09-04",
+      "fim": "2027-09-06",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "regiao": "Centro-Oeste",
+      "local": null,
+      "lat": -15.79,
+      "lng": -47.88,
+      "aeroporto": "BSB",
+      "site": "https://eventos.sbd.org.br/80csbd/",
+      "fonte": "https://eventos.sbd.org.br/80csbd/",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "Inscrições abertas; primeiro lote até 31/01/2027."
+      }
+    },
+    {
       "id": "cbccp-2027",
       "nome": "XXXI Congresso Brasileiro de Cirurgia de Cabeça e Pescoço",
       "sigla": "CBCCP 2027",
@@ -562,6 +622,36 @@
       "inscricaoAcademico": null,
       "verificado": false,
       "area": "Cirúrgicas"
+    },
+    {
+      "verificado": false,
+      "atualizadoEm": "2026-12-01",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "inscricaoAcademico": null,
+      "area": "Clínicas",
+      "id": "cbr-2027",
+      "nome": "Congresso Brasileiro de Reumatologia",
+      "sigla": "CBR 2027",
+      "tema": "Reumatologia",
+      "sociedade": "Sociedade Brasileira de Reumatologia",
+      "inicio": "2027-09-08",
+      "fim": "2027-09-11",
+      "cidade": "Florianópolis",
+      "uf": "SC",
+      "regiao": "Sul",
+      "local": null,
+      "lat": -27.595,
+      "lng": -48.548,
+      "aeroporto": "FLN",
+      "site": "https://www.reumatologia.org.br/evento/congresso-brasileiro-de-reumatologia-florianopolis/",
+      "fonte": "https://www.reumatologia.org.br/evento/congresso-brasileiro-de-reumatologia-florianopolis/",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": null
+      }
     },
     {
       "id": "coloprocto-2027",
@@ -622,6 +712,36 @@
       "aeroporto": "SAO",
       "site": "https://www.abhhoficial.com.br/eventos/congresso-brasileiro-de-hematologia-hemoterapia-e-terapia-celular---hemo-2027",
       "fonte": "https://www.abhhoficial.com.br/eventos/congresso-brasileiro-de-hematologia-hemoterapia-e-terapia-celular---hemo-2027"
+    },
+    {
+      "verificado": false,
+      "atualizadoEm": "2026-12-01",
+      "statusData": "divulgada",
+      "fonteTipo": "oficial",
+      "inscricaoAcademico": null,
+      "area": "Clínicas",
+      "id": "sbad-2027",
+      "nome": "XXVI Semana Brasileira do Aparelho Digestivo",
+      "sigla": "SBAD 2027",
+      "tema": "Gastroenterologia e Hepatologia",
+      "sociedade": "Federação Brasileira de Gastroenterologia e sociedades parceiras",
+      "inicio": "2027-11-11",
+      "fim": "2027-11-13",
+      "cidade": "Salvador",
+      "uf": "BA",
+      "regiao": "Nordeste",
+      "local": "Centro de Convenções Salvador",
+      "lat": -12.977,
+      "lng": -38.432,
+      "aeroporto": "SSA",
+      "site": "https://sbad2027.com.br/",
+      "fonte": "https://sbad2027.com.br/",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "O site tem seção de Trabalhos Científicos, mas o prazo não foi encontrado."
+      }
     },
     {
       "id": "cbu-2027",
@@ -747,5 +867,5 @@
       "site": "https://www.sbcm.org.br"
     }
   ],
-  "ultimoRodizio": "A"
+  "ultimoRodizio": "B"
 }
