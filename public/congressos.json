@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-01T18:35:00-03:00",
+  "atualizadoEm": "2026-12-02T06:35:00-03:00",
   "origemDados": "Carga inicial feita a partir de busca na web em 30/11/2026 (só cirurgia). A busca automática amplia para todas as áreas.",
   "congressos": [
     {
@@ -327,6 +327,36 @@
       "inscricaoAcademico": null,
       "verificado": false,
       "area": "Cirúrgicas"
+    },
+    {
+      "verificado": false,
+      "atualizadoEm": "2026-12-02",
+      "fonteTipo": "oficial",
+      "inscricaoAcademico": null,
+      "id": "bbcs-2027",
+      "nome": "16º Brazilian Breast Cancer Symposium",
+      "sigla": "BBCS 2027",
+      "area": "Saúde da Mulher e da Criança",
+      "tema": "Mastologia",
+      "sociedade": null,
+      "inicio": "2027-05-13",
+      "fim": "2027-05-15",
+      "cidade": "Brasília",
+      "uf": "DF",
+      "regiao": "Centro-Oeste",
+      "local": "Complexo Royal Tulip Brasília Alvorada",
+      "lat": -15.79,
+      "lng": -47.83,
+      "aeroporto": "BSB",
+      "site": "https://bbcs.org.br/",
+      "fonte": "https://bbcs.org.br/",
+      "statusData": "divulgada",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "O Congresso Brasileiro de Mastologia de 2027 ainda não tem data; o BBCS é o principal evento de mama já confirmado para 2027."
+      }
     },
     {
       "id": "brascrs-2027",
@@ -685,6 +715,36 @@
     },
     {
       "verificado": false,
+      "atualizadoEm": "2026-12-02",
+      "fonteTipo": "oficial",
+      "inscricaoAcademico": null,
+      "id": "cbp-2027",
+      "nome": "XLIV Congresso Brasileiro de Psiquiatria",
+      "sigla": "CBP 2027",
+      "area": "Saúde Mental",
+      "tema": "Psiquiatria",
+      "sociedade": "Associação Brasileira de Psiquiatria",
+      "inicio": "2027-10-13",
+      "fim": "2027-10-16",
+      "cidade": "Natal",
+      "uf": "RN",
+      "regiao": "Nordeste",
+      "local": "Centro de Convenções de Natal",
+      "lat": -5.84,
+      "lng": -35.18,
+      "aeroporto": "NAT",
+      "site": "https://www.abp.org.br/congresso",
+      "fonte": "https://www.abp.org.br/congresso",
+      "statusData": "a_confirmar",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "A página da ABP traz 13 a 16 de outubro em Natal, mas com o ano escrito errado (\"20267\")."
+      }
+    },
+    {
+      "verificado": false,
       "inscricaoAcademico": null,
       "atualizadoEm": "2026-11-30",
       "statusData": "divulgada",
@@ -825,13 +885,6 @@
       "area": "Cirúrgicas"
     },
     {
-      "nome": "XLIV Congresso Brasileiro de Psiquiatria (CBP 2027)",
-      "area": "Saúde Mental",
-      "tema": "Psiquiatria",
-      "nota": "Material da ABP indica Natal (RN) em 2027. Datas ainda não divulgadas.",
-      "site": "https://cbpabp.org.br"
-    },
-    {
       "nome": "Congresso Brasileiro de Oftalmologia (CBO 2027)",
       "area": "Outras Especialidades",
       "tema": "Oftalmologia",
@@ -865,7 +918,14 @@
       "tema": "Clínica Médica",
       "nota": "Agregador indica estado de São Paulo em 2027; cidade e data ainda não divulgadas pela SBCM.",
       "site": "https://www.sbcm.org.br"
+    },
+    {
+      "nome": "57º Congresso Brasileiro de Otorrinolaringologia e Cirurgia Cérvico-Facial",
+      "area": "Outras Especialidades",
+      "tema": "Otorrinolaringologia",
+      "nota": "A ABORL-CCF confirma 18 a 20/11/2027 (com o Combined Meeting e o Congresso Norte-Nordeste), mas ainda não divulgou a cidade.",
+      "site": "https://aborlccf.org.br/eventos/"
     }
   ],
-  "ultimoRodizio": "B"
+  "ultimoRodizio": "A"
 }
