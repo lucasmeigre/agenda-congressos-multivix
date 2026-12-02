@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-02T06:35:00-03:00",
+  "atualizadoEm": "2026-12-02T18:35:00-03:00",
   "origemDados": "Carga inicial feita a partir de busca na web em 30/11/2026 (só cirurgia). A busca automática amplia para todas as áreas.",
   "congressos": [
     {
@@ -298,6 +298,36 @@
       "inscricaoAcademico": null,
       "verificado": false,
       "area": "Cirúrgicas"
+    },
+    {
+      "verificado": false,
+      "atualizadoEm": "2026-12-02",
+      "fonteTipo": "oficial",
+      "statusData": "divulgada",
+      "inscricaoAcademico": null,
+      "id": "jpr-2027",
+      "nome": "57ª Jornada Paulista de Radiologia",
+      "sigla": "JPR 2027",
+      "area": "Diagnóstico",
+      "tema": "Radiologia e Diagnóstico por Imagem",
+      "sociedade": "Sociedade Paulista de Radiologia e Diagnóstico por Imagem",
+      "inicio": "2027-04-29",
+      "fim": "2027-05-02",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "regiao": "Sudeste",
+      "local": "Transamerica Expo Center",
+      "lat": -23.633,
+      "lng": -46.716,
+      "aeroporto": "SAO",
+      "site": "https://jpr.org.br/jpr2027",
+      "fonte": "https://jpr.org.br/jpr2027",
+      "submissao": {
+        "status": "aberto",
+        "prazo": null,
+        "link": "https://jpr.org.br/jpr2027",
+        "observacao": "Envio de painéis e temas livres aberto desde 01/12/2026; prazo final não encontrado (em edições anteriores foi entre fim de janeiro e começo de fevereiro). Junto com o Congresso Mundial de Imagem Torácica (WCTI 2027)."
+      }
     },
     {
       "id": "cbto-2027",
@@ -745,6 +775,36 @@
     },
     {
       "verificado": false,
+      "atualizadoEm": "2026-12-02",
+      "fonteTipo": "oficial",
+      "statusData": "divulgada",
+      "inscricaoAcademico": null,
+      "id": "cbc-cardio-2027",
+      "nome": "82º Congresso Brasileiro de Cardiologia",
+      "sigla": "SBC 2027",
+      "area": "Clínicas",
+      "tema": "Cardiologia",
+      "sociedade": "Sociedade Brasileira de Cardiologia",
+      "inicio": "2027-10-14",
+      "fim": "2027-10-16",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "regiao": "Sudeste",
+      "local": null,
+      "lat": -22.91,
+      "lng": -43.17,
+      "aeroporto": "RIO",
+      "site": "https://www.portal.cardiol.br/",
+      "fonte": "https://www.portal.cardiol.br/",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": "Terá o programa Best of ESC."
+      }
+    },
+    {
+      "verificado": false,
       "inscricaoAcademico": null,
       "atualizadoEm": "2026-11-30",
       "statusData": "divulgada",
@@ -906,13 +966,6 @@
       "site": "https://infectologia.org.br/sobre-a-sbi/congressos-brasileiros-de-infectologia/"
     },
     {
-      "nome": "Jornada Paulista de Radiologia (JPR 2027)",
-      "area": "Diagnóstico",
-      "tema": "Radiologia e Diagnóstico por Imagem",
-      "nota": "Edição de 2027 em São Paulo, sem datas. O prazo de trabalhos costuma ser no fim de janeiro ou começo de fevereiro.",
-      "site": "https://jpr.org.br"
-    },
-    {
       "nome": "19º Congresso Brasileiro de Clínica Médica (CBCM 2027)",
       "area": "Clínicas",
       "tema": "Clínica Médica",
@@ -927,5 +980,5 @@
       "site": "https://aborlccf.org.br/eventos/"
     }
   ],
-  "ultimoRodizio": "A"
+  "ultimoRodizio": "B"
 }
