@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-03T06:35:00-03:00",
+  "atualizadoEm": "2026-12-03T18:34:00-03:00",
   "origemDados": "Carga inicial feita a partir de busca na web em 30/11/2026 (só cirurgia). A busca automática amplia para todas as áreas.",
   "congressos": [
     {
@@ -183,14 +183,14 @@
     {
       "verificado": false,
       "inscricaoAcademico": null,
-      "atualizadoEm": "2026-11-30",
+      "atualizadoEm": "2026-12-03",
       "statusData": "divulgada",
       "fonteTipo": "oficial",
       "submissao": {
         "status": "nao_divulgado",
         "prazo": null,
-        "link": null,
-        "observacao": null
+        "link": "https://cbgg.com.br/site/cbgg2027/regras-de-submissao",
+        "observacao": "O site tem página de submissão de trabalhos, mas a data-limite não apareceu na busca. Inscrição online até 20/04/2027."
       },
       "id": "cbgg-2027",
       "nome": "XXV Congresso Brasileiro de Geriatria e Gerontologia",
@@ -301,7 +301,7 @@
     },
     {
       "verificado": false,
-      "atualizadoEm": "2026-12-02",
+      "atualizadoEm": "2026-12-03",
       "fonteTipo": "oficial",
       "statusData": "divulgada",
       "inscricaoAcademico": null,
@@ -324,9 +324,9 @@
       "fonte": "https://jpr.org.br/jpr2027",
       "submissao": {
         "status": "aberto",
-        "prazo": null,
+        "prazo": "2027-02-01",
         "link": "https://jpr.org.br/jpr2027",
-        "observacao": "Envio de painéis e temas livres aberto desde 01/12/2026; prazo final não encontrado (em edições anteriores foi entre fim de janeiro e começo de fevereiro). Junto com o Congresso Mundial de Imagem Torácica (WCTI 2027)."
+        "observacao": "Envio de painéis e temas livres de 01/12/2026 a 01/02/2027. Resultado em 15/03/2027; arquivo final até 12/04/2027. Junto com o Congresso Mundial de Imagem Torácica (WCTI 2027)."
       }
     },
     {
@@ -537,6 +537,36 @@
     },
     {
       "verificado": false,
+      "atualizadoEm": "2026-12-03",
+      "fonteTipo": "oficial",
+      "statusData": "divulgada",
+      "inscricaoAcademico": null,
+      "area": "Clínicas",
+      "tema": "Neurologia",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": null
+      },
+      "fonte": "https://abneuro.org.br/eventos/calendario/",
+      "aeroporto": "RIO",
+      "id": "neuro-in-rio-2027",
+      "nome": "Neuro in Rio – XII Congresso da ANERJ",
+      "sigla": "Neuro in Rio 2027",
+      "sociedade": "Associação de Neurologia do Estado do Rio de Janeiro (ANERJ)",
+      "inicio": "2027-08-05",
+      "fim": "2027-08-07",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "regiao": "Sudeste",
+      "local": "Hotel Windsor Barra",
+      "lat": -23.011,
+      "lng": -43.32,
+      "site": "https://abneuro.org.br/eventos/calendario/"
+    },
+    {
+      "verificado": false,
       "atualizadoEm": "2026-12-01",
       "statusData": "divulgada",
       "fonteTipo": "oficial",
@@ -742,6 +772,36 @@
       "verificado": false,
       "area": "Cirúrgicas",
       "atualizadoEm": "2026-11-30"
+    },
+    {
+      "verificado": false,
+      "atualizadoEm": "2026-12-03",
+      "fonteTipo": "oficial",
+      "statusData": "divulgada",
+      "inscricaoAcademico": null,
+      "area": "Clínicas",
+      "tema": "Neurologia",
+      "submissao": {
+        "status": "nao_divulgado",
+        "prazo": null,
+        "link": null,
+        "observacao": null
+      },
+      "fonte": "https://abneuro.org.br/eventos/calendario/",
+      "aeroporto": "SAO",
+      "id": "cbnce-2027",
+      "nome": "I Congresso Brasileiro de Neurologia Cognitiva e do Envelhecimento (I CBNCE) e XVI RPDA",
+      "sigla": "I CBNCE 2027",
+      "sociedade": "Academia Brasileira de Neurologia",
+      "inicio": "2027-09-30",
+      "fim": "2027-10-02",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "regiao": "Sudeste",
+      "local": "Centro de Convenções Frei Caneca",
+      "lat": -23.553,
+      "lng": -46.654,
+      "site": "https://abneuro.org.br/eventos/calendario/"
     },
     {
       "verificado": false,
@@ -980,5 +1040,5 @@
       "site": "https://aborlccf.org.br/eventos/"
     }
   ],
-  "ultimoRodizio": "A"
+  "ultimoRodizio": "B"
 }
