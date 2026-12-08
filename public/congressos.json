@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-07T18:34:00-03:00",
+  "atualizadoEm": "2026-12-08T06:34:00-03:00",
   "origemDados": "Carga inicial feita a partir de busca na web em 30/11/2026 (só cirurgia). A busca automática amplia para todas as áreas.",
   "congressos": [
     {
@@ -1070,5 +1070,5 @@
       "site": "https://aborlccf.org.br/eventos/"
     }
   ],
-  "ultimoRodizio": "B"
+  "ultimoRodizio": "A"
 }
