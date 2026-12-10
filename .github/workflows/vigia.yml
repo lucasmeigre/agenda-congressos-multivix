@@ -1,6 +1,6 @@
 name: Vigia da busca automática
 
-# Confere todo dia se a busca automática atualizou os dados nas últimas 36 horas.
+# Confere todo dia se a busca automática atualizou os dados nos últimos 33 dias (a busca é mensal).
 # Se não atualizou, abre uma issue (o GitHub avisa o dono do repositório por e-mail).
 # Quando a busca volta a funcionar, fecha a issue sozinho.
 on:
@@ -27,7 +27,7 @@ jobs:
           echo "Última atualização: $ULTIMA ($HORAS horas atrás)"
           gh label create busca-parada --color B60205 --description "A busca automática parou" 2>/dev/null || true
           ABERTA=$(gh issue list --label busca-parada --state open --json number --jq '.[0].number')
-          if [ "$HORAS" -ge 36 ]; then
+          if [ "$HORAS" -ge 792 ]; then
             if [ -z "$ABERTA" ]; then
               gh issue create --label busca-parada \
                 --title "A busca automática de congressos parou ($HORAS horas sem atualizar)" \

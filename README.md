@@ -7,17 +7,17 @@ e links prontos para passagens, hotéis, ônibus e rota.
 ## Como funciona
 
 ```
-Tarefa agendada do Claude (2x/dia)     public/congressos.json        Painel (GitHub Pages)
+Tarefa agendada do Claude (mensal)     public/congressos.json        Painel (GitHub Pages)
 segue AGENTE.md: busca na web,   ──►   lista de congressos     ──►   public/index.html
 valida e faz push na main              (versionada no git)           mapa, filtros, custos
 ```
 
 - A busca roda como **tarefa agendada na conta do Claude** do responsável, seguindo `AGENTE.md`. Não precisa de chave de API.
-- **Rodízio:** a busca da manhã aprofunda as áreas do grupo A e a da noite as do grupo B (`agent/areas.json`).
-  As duas conferem os editais de todos os congressos já listados.
+- **Frequência:** uma busca por mês (dia 1, 06h34 de Brasília), cobrindo todas as áreas de `agent/areas.json`
+  e conferindo os editais de todos os congressos já listados.
 - Cada execução valida o arquivo (`node scripts/validar.mjs`) antes de enviar. Cada alteração vira um commit,
   então dá para ver no histórico o que mudou e desfazer.
-- **Vigia:** `.github/workflows/vigia.yml` confere todo dia às 9h17 se a busca rodou nas últimas 36 horas. Se não rodou, abre uma issue e o GitHub avisa o dono por e-mail. O painel também mostra um aviso de "sem atualização".
+- **Vigia:** `.github/workflows/vigia.yml` confere todo dia às 9h17 se a busca rodou nos últimos 33 dias. Se não rodou, abre uma issue e o GitHub avisa o dono por e-mail. O painel também mostra um aviso de "sem atualização".
 - Se a coordenação marcar um congresso com `"verificado": true`, a busca só pode atualizar o edital e a inscrição dele.
 
 ### Alternativa: API da Anthropic

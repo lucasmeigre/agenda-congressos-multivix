@@ -1,6 +1,6 @@
 # Instruções da busca automática de congressos
 
-Este arquivo é lido pela tarefa agendada do Claude, que roda duas vezes por dia (manhã e noite, horário de Brasília).
+Este arquivo é lido pela tarefa agendada do Claude, que roda uma vez por mês (dia 1, às 06h34 de Brasília).
 Cada execução atualiza `public/congressos.json` e envia a mudança para a branch `main`. O GitHub Pages republica o painel sozinho.
 
 ## 1. Preparar
@@ -10,18 +10,18 @@ npm ci
 node scripts/validar.mjs   # o arquivo atual precisa estar válido antes de começar
 ```
 
-Descubra o rodízio pela hora em Brasília (`TZ=America/Sao_Paulo date +%H`): antes de 12h é **A**, a partir de 12h é **B**.
-As áreas de cada rodízio estão em `agent/areas.json` (campo `rodizio`; "AB" entra nos dois).
+Como a busca é mensal, cada execução cobre **todas as áreas** (rodízio **AB**: grupos A e B de `agent/areas.json`).
+Grave `"ultimoRodizio": "AB"`.
 
 ## 2. Pesquisar (com busca na web)
 
-Faça nesta ordem, até cerca de 40 buscas no total:
+Faça nesta ordem, até cerca de 80 buscas no total:
 
-1. **Editais (todo rodízio):** para cada congresso em `public/congressos.json` que ainda não aconteceu, confira se o edital
+1. **Editais:** para cada congresso em `public/congressos.json` que ainda não aconteceu, confira se o edital
    de submissão de trabalhos abriu, mudou de prazo ou encerrou, e se saiu o valor de inscrição para acadêmico.
    Comece pelos eventos mais próximos.
-2. **Radar (todo rodízio):** confira se os itens de `radar` já têm data e cidade. Se sim, mova-os para `congressos`.
-3. **Novos congressos (só as áreas do rodízio):** para cada especialidade, procure o congresso nacional da sociedade
+2. **Radar:** confira se os itens de `radar` já têm data e cidade. Se sim, mova-os para `congressos`.
+3. **Novos congressos (todas as áreas):** para cada especialidade, procure o congresso nacional da sociedade
    da especialidade e congressos regionais grandes, principalmente no Sudeste e no Espírito Santo, no ano atual e no próximo.
    Em "Congressos Acadêmicos e de Ligas", procure COBRAMs, congressos médicos universitários (COMUs),
    congressos de ligas acadêmicas e eventos da DENEM, que aceitam trabalhos de estudantes.
@@ -65,11 +65,11 @@ Ao terminar, envie o relatório com a ferramenta `send_message` (servidor claude
 acompanhamento do responsável: `session_01RGUu1SmnwPAtwS9Uc351VM`. Escreva em português, curto, com:
 
 - se o push funcionou e o hash do commit (ou o erro, se falhou);
-- o rodízio (A ou B);
+- o rodízio (AB);
 - congressos novos: nome, especialidade, cidade/UF e datas;
 - congressos alterados e o que mudou em cada um (data, local, edital, inscrição);
 - itens que entraram ou saíram do radar;
-- editais abertos que fecham em menos de 15 dias;
+- editais abertos que fecham antes da próxima busca (próximos 35 dias);
 - dados que precisam de conferência humana.
 
 Se a busca falhar em qualquer etapa, envie a mensagem mesmo assim, dizendo onde falhou.

@@ -420,7 +420,7 @@ h2 { font: 700 22px/1.2 var(--f-display); margin: 0 0 6px; }
     DATA = d; PATH = p;
     const t = new Date(d.atualizadoEm);
     const horas = (Date.now() - t) / 36e5;
-    const atraso = horas >= 36 ? `<br><span class="tag warn">Sem atualização há ${Math.floor(horas / 24)} dia${horas >= 48 ? "s" : ""}. Confira datas e editais no site oficial.</span>` : "";
+    const atraso = horas >= 792 ? `<br><span class="tag warn">Sem atualização há ${Math.floor(horas / 24)} dia${horas >= 48 ? "s" : ""}. Confira datas e editais no site oficial.</span>` : "";
     document.getElementById("stamp").innerHTML = `Última atualização<br><strong>${t.toLocaleDateString("pt-BR")} às ${t.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</strong><br>busca automática 2x por dia${atraso}`;
     montarFiltros(); radar(); render();
   }).catch(() => { document.getElementById("agenda").innerHTML = `<div class="empty">Não foi possível carregar a lista de congressos. Recarregue a página.</div>`; });

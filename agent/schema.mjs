@@ -46,7 +46,7 @@ export const ItemRadar = z.object({
 export const Arquivo = z.object({
   atualizadoEm: z.string(),
   origemDados: z.string(),
-  ultimoRodizio: z.enum(["A", "B"]).optional(),
+  ultimoRodizio: z.enum(["A", "B", "AB"]).optional(),
   congressos: z.array(Congresso),
   radar: z.array(ItemRadar),
 }).superRefine((d, ctx) => {
